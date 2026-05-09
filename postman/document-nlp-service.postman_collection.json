@@ -1,0 +1,399 @@
+{
+  "info": {
+    "name": "Document NLP Service",
+    "description": "Postman collection for Spring Boot REST API: document classification, entity extraction, JPA custom queries, N+1 demo, OpenNLP integration, preprocessing pipeline and DocCat evaluation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create and process PASSPORT document",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fileName\": \"passport_ivan_petrenko.txt\",\n  \"text\": \"Клієнт Іван Петренко завантажив паспорт для проходження KYC перевірки 12.04.2026. Email ivan.petrenko@example.com\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/documents/process",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "documents",
+            "process"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create and process INVOICE document",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fileName\": \"invoice_april_2026.txt\",\n  \"text\": \"Рахунок на суму 1200.50 UAH був сформований для клієнта. Дата оплати 20.04.2026. ІПН 1234567890\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/documents/process",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "documents",
+            "process"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get document by id",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/documents/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "documents",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get document summaries",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/documents",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "documents"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Find by document type",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/documents/type/PASSPORT",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "documents",
+            "type",
+            "PASSPORT"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search by file name",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/documents/search?fileName=passport",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "documents",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "fileName",
+              "value": "passport"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "N+1 demo - lazy collections",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/documents/n-plus-one-demo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "documents",
+            "n-plus-one-demo"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Optimized fetch - EntityGraph",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/documents/optimized",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "documents",
+            "optimized"
+          ]
+        }
+      }
+    },
+    {
+      "name": "OpenNLP - Model Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/opennlp/models/doccat/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "opennlp",
+            "models",
+            "doccat",
+            "status"
+          ]
+        }
+      }
+    },
+    {
+      "name": "OpenNLP - Train DocCat Model",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/opennlp/models/doccat/train",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "opennlp",
+            "models",
+            "doccat",
+            "train"
+          ]
+        }
+      }
+    },
+    {
+      "name": "OpenNLP - Tokenize",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Клієнт Іван Петренко завантажив паспорт для KYC перевірки.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/opennlp/tokenize",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "opennlp",
+            "tokenize"
+          ]
+        }
+      }
+    },
+    {
+      "name": "OpenNLP - Classify",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Клієнт завантажив паспорт для проходження KYC перевірки.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/opennlp/classify",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "opennlp",
+            "classify"
+          ]
+        }
+      }
+    },
+    {
+      "name": "OpenNLP - Analyze",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Клієнт Іван Петренко завантажив паспорт для KYC перевірки. Email ivan.petrenko@example.com\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/opennlp/analyze",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "opennlp",
+            "analyze"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PR4 - Preprocessing pipeline",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Клієнт Іван Петренко   завантажив ПАСПОРТ для KYC перевірки!!! Email ivan.petrenko@example.com\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/preprocessing/pipeline",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "preprocessing",
+            "pipeline"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PR4 - Compare tokenization and stemming methods",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Invoice for 1200 UAH was issued. Клієнт завантажив рахунок-фактуру.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/preprocessing/compare",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "preprocessing",
+            "compare"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PR4 - Visualize preprocessing changes",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Client uploaded PASSPORT document for KYC verification.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/preprocessing/visualize",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "preprocessing",
+            "visualize"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PR4 - Evaluate OpenNLP DocumentCategorizer",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/opennlp/models/doccat/evaluate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "opennlp",
+            "models",
+            "doccat",
+            "evaluate"
+          ]
+        }
+      }
+    }
+  ]
+}

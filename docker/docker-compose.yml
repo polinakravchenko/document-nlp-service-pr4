@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: document-nlp-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: document_nlp_db
+      POSTGRES_USER: document_nlp
+      POSTGRES_PASSWORD: document_nlp
+    volumes:
+      - document_nlp_pg_data:/var/lib/postgresql/data
+
+volumes:
+  document_nlp_pg_data:

@@ -1,0 +1,50 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: document-nlp-service
+
+  datasource:
+    url: jdbc:h2:mem:document_nlp_db;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        highlight_sql: true
+        generate_statistics: true
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+    org.hibernate.stat: DEBUG
+    com.example.documentnlp: DEBUG
+
+nlp:
+  demo-data:
+    enabled: true
+  opennlp:
+    enabled: true
+    doccat:
+      auto-train-on-startup: true
+      language: uk
+      training-corpus: classpath:training/document-categories.train
+      evaluation-corpus: classpath:training/document-categories-eval.train
+      model-file: data/models/document-doccat.bin
+    parser:
+      # Optional full OpenNLP parser model. If the file is absent, the service returns a lightweight token parse tree.
+      parser-model: classpath:models/en-parser-chunking.bin
